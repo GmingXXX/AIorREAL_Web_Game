@@ -436,11 +436,39 @@ document.addEventListener('DOMContentLoaded', () => {
         endScreen.classList.remove('hidden');
         timerContainer.classList.add('hidden');
 
+        // 显示得分消息
         if (score >= 3) {
             endMessageEl.textContent = `恭喜！您答对了${score}题`;
         } else {
             endMessageEl.textContent = `抱歉！您只答对了${score}题，继续努力`;
         }
+
+        // 显示最终得分
+        finalScoreEl.textContent = `最终得分：${score} / ${TOTAL_QUESTIONS}`;
+        finalScoreEl.classList.remove('hidden');
+
+        // 显示详细的答题结果
+        resultsContainer.innerHTML = '<h3>答题详情</h3>';
+        userAnswers.forEach((answer, index) => {
+            const resultItem = document.createElement('p');
+            const questionNum = index + 1;
+            
+            if (answer.timeout) {
+                resultItem.textContent = `第 ${questionNum} 题：超时未作答 ❌`;
+                resultItem.style.color = '#e74c3c'; // 红色
+            } else if (answer.correct) {
+                resultItem.textContent = `第 ${questionNum} 题：回答正确 ✓`;
+                resultItem.style.color = '#2ecc71'; // 绿色
+            } else {
+                resultItem.textContent = `第 ${questionNum} 题：回答错误 ❌`;
+                resultItem.style.color = '#e74c3c'; // 红色
+            }
+            
+            resultItem.style.fontSize = '20px';
+            resultItem.style.margin = '10px 0';
+            resultsContainer.appendChild(resultItem);
+        });
+        resultsContainer.classList.remove('hidden');
     }
 
     function shuffleArray(array) {

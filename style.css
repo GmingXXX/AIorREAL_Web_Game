@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
     font-family: 'AlimamaShuHeiTi-Bold';
     src: url('00Tjad/AlimamaShuHeiTi-Bold.ttf') format('truetype');
     font-weight: normal;
@@ -188,7 +188,7 @@ main {
     gap: 40px;
     width: 100%;
     max-width: 1600px; /* Widen the container further */
-    height: 55vh;
+    height: 45vh;
     margin-top: 20px;
 }
 
@@ -295,27 +295,36 @@ main {
 }
 
 #end-screen #final-score {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: bold;
     margin-top: 20px;
+    margin-bottom: 20px;
+    color: #fff;
+    font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
 }
 
 #results-container {
     text-align: left;
     margin: 20px auto;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    max-width: 600px;
+    padding: 30px;
+    background: rgba(34, 34, 34, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    max-width: 700px;
     color: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
 
 #results-container h3 {
     text-align: center;
     color: #fff;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
 }
 
 #results-container p {
-    margin: 5px 0;
+    margin: 10px 0;
+    font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
 }
